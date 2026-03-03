@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: mini-k8s-app-monitor
+  namespace: mini-k8s
+  labels:
+    app: mini-k8s-app
+spec:
+  namespaceSelector:
+    matchNames:
+      - mini-k8s
+  selector:
+    matchLabels:
+      app: mini-k8s-app
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
